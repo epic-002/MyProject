@@ -1,0 +1,157 @@
+{% comment %} {% extends "admin_home.html" %} {% endcomment %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>{% block title %}User List{% endblock %}</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        {% block style %} 
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f4f9;
+                margin: 0;
+                padding: 0;
+            }
+
+            table {
+                width: 80%;
+                margin: 50px auto;
+                border-collapse: collapse;
+                background-color: #ffffff;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            }
+
+            th, td {
+                padding: 12px 20px;
+                text-align: center;
+                border: 1px solid #ddd;
+            }
+
+            th {
+                background-color: #4CAF50;
+                color: white;
+                font-size: 1.1em;
+            }
+
+            td {
+                background-color: #f9f9f9;
+            }
+
+            tr:nth-child(even) {
+                background-color: #f2f2f2;
+            }
+
+            img {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+            }
+
+            td img {
+                max-width: 100%;
+                max-height: 100%;
+                object-fit: cover;
+            }
+
+            td.no-image {
+                color: #888;
+            }
+
+            h2 {
+                text-align: center;
+                margin-top: 30px;
+                font-size: 1.8em;
+                color: #333;
+            }
+
+            .back {
+                position: absolute;
+                top: 20px;
+                left: 20px;
+                z-index: 10;
+            }
+        
+            .back-arrow {
+                display: inline-flex;
+                align-items: center;
+                text-decoration: none;
+                color: #333;
+                font-size: 18px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: color 0.3s;
+            }
+        
+            .back-arrow:hover {
+                color: #007BFF;
+            }
+        
+            .arrow-icon {
+                display: inline-block;
+                width: 16px;
+                height: 16px;
+                margin-right: 8px;
+                border-left: 2px solid #333;
+                border-bottom: 2px solid #333;
+                transform: rotate(45deg);
+                transition: border-color 0.3s;
+            }
+        
+            .back-arrow:hover .arrow-icon {
+                border-color: #007BFF;
+            }
+        </style>
+        {% endblock %}
+    </head>
+    <body>
+        {% block content %}{% endblock %}
+        <div class="back">
+            <a href="/admin_home/" class="back-arrow">
+                <span class="arrow-icon"></span>
+                Back
+            </a>
+            </div>
+        <h2>User Information</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>NAME</th>
+                <th>EMAIL</th>
+                <th>PASSWORD</th>
+                <th>AGE</th>
+                <th>GENDER</th>
+                <th>PHONE</th>
+                <th>ADDRESS</th>
+                <th>PIC</th>
+                <th>action</th>
+            </tr>
+            {% for i in u %}
+            <tr>
+                <td>{{ i.id }}</td>
+                <td>{{ i.name }}</td>
+                <td>{{ i.email }}</td>
+                <td>{{ i.password }}</td>
+                <td>{{ i.age }}</td>
+                <td>{{ i.gender }}</td>
+                <td>{{ i.phone }}</td>
+                <td>{{ i.address }}</td>
+                {% if i.pic %}
+                <td><img src="{{ i.pic.url }}" alt="Profile Picture"></td>
+                {% else %}
+                <td class="no-image">No image</td>
+                {% endif %}
+                <td><a href="/deleteuser/{{i.id}}" class="btn btn-danger" onclick="return ConfirmDelete()">delete</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+        <script>
+            function ConfirmDelete() {
+                return confirm("Are you sure you want to Deleteuser?");
+            }
+        </script>
+    </body>
+</html>
+

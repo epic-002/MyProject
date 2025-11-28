@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}HOME{% endblock %}
+{% block style %}
+<style>
+    body{
+        background-color: #f0f8ff;    
+        }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container mt-5" style="background-color: #f0f8ff;">
+    <h2 class="text-center mb-4" style="color: #5f9ea0;">Upcoming Events</h2>
+    <div class="row">
+        {% for event in e %}
+        <div class="col-md-4">
+            <div class="card" style="border: 1px solid #b0e0e6;">
+                <div class="card-header" style="background-color: #e0ffff;">
+                    <h5 style="color: #4682b4;">{{ event.event_name }}</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>User:</strong> {{ event.user.user_name }}</p>
+                    <p><strong>Date:</strong> {{ event.event_date }}</p>
+                    <p><strong>Time:</strong> {{ event.event_time }}</p>
+                    <p><strong>Location:</strong> {{ event.event_location }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

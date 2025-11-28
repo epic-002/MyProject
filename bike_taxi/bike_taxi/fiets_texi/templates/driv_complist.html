@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Complaints List</title>
+    <script type="text/javascript">
+        function confirmDelete(event) {
+            // Ask the user for confirmation before deleting
+            var result = confirm("Are you sure you want to delete this complaint?");
+            if (!result) {
+                // If the user cancels, prevent the form from being submitted
+                event.preventDefault();
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Driver Complaints</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Complaint Type</th>
+                <th>Complaint Description</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for complaint in obj %}
+                <tr>
+                    <td>{{ complaint.name }}</td>
+                    <td>{{ complaint.email }}</td>
+                    <td>{{ complaint.complaint_type }}</td>
+                    <td>{{ complaint.complaint_description }}</td>
+                    <td>
+                        <form method="POST" action="{% url 'delete_complaint' complaint.id %}" onsubmit="confirmDelete(event)">
+                            {% csrf_token %}
+                            <input type="submit" value="Delete" />
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

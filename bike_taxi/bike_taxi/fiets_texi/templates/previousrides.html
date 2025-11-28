@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previous Rides</title>
+    <!-- Add Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .back {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+        }
+    
+        .back-arrow {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+    
+        .back-arrow:hover {
+            color: #007BFF;
+        }
+    
+        .arrow-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            border-left: 2px solid #333;
+            border-bottom: 2px solid #333;
+            transform: rotate(45deg);
+            transition: border-color 0.3s;
+        }
+    
+        .back-arrow:hover .arrow-icon {
+            border-color: #007BFF;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 py-6 px-8">
+    <div class="back">
+        
+        <a href="/userhome/" class="back-arrow">
+            <span class="arrow-icon"></span>
+            Back
+        </a>
+        <button id="button" style="border: none; padding: 0; background: none; display: inline-block;margin-left:1300px;">
+            <a href="/servicelist/" id="cartcss" style="display: block; padding: 10px 20px; background-color: #ebff3b; color: rgb(0, 0, 0); text-align: center; text-decoration: none; border-radius: 5px;">Pending list</a>
+          </button>
+        </div>
+        <br>
+    <h2 class="text-3xl font-semibold mb-4">Previous Rides</h2>
+
+    <!-- Table Container -->
+    <div class="overflow-x-auto bg-white shadow-md rounded-lg">
+        <table class="min-w-full table-auto border-collapse">
+            <thead class="bg-gray-200">
+                <tr>
+                    <th class="py-2 px-4 text-left text-sm font-medium text-gray-700">Ride with Driver</th>
+                    <th class="py-2 px-4 text-left text-sm font-medium text-gray-700">Order ID</th>
+                    <th class="py-2 px-4 text-left text-sm font-medium text-gray-700">Amount</th>
+                    <th class="py-2 px-4 text-left text-sm font-medium text-gray-700">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                    <tr class="border-t hover:bg-gray-50">
+                        <td class="py-2 px-4 text-sm text-gray-600">{{ item.products.name }}</td>
+                        <td class="py-2 px-4 text-sm text-gray-600">{{ item.order_id }}</td>
+                        <td class="py-2 px-4 text-sm text-gray-600">{{ item.amount }}</td>
+                        <td class="py-2 px-4 text-sm">
+                            <a href="{% url 'feedback' transaction_id=item.id %}" class="text-blue-500 hover:text-blue-700">Add Feedback</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="py-4 px-4 text-center text-gray-500">No rides found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

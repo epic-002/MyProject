@@ -1,0 +1,191 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login #07</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+
+            background-image: url('{% static "images/ABC.jpg" %}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        .container {
+            display: flex;
+            width: 800px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .left-panel, .right-panel {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .left-panel {
+            width: 50%;
+            background-color:  beige;
+        }
+        
+        .right-panel {
+            width: 50%;
+            background: linear-gradient(to bottom, rgb(0, 0, 0),rgb(0, 0, 0));
+            color: beige;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+            width: 100%;
+        }
+        
+        label {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            color: rgb(0, 0, 0);
+            background: rgb(255, 255, 0);
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background:  rgb(0, 0, 0);
+            color: white;
+        }
+        
+        a {
+            color: rgb(0, 0, 0);
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        .right-panel button {
+            background: white;
+            color: rgb(0, 0, 0);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .right-panel button:hover {
+            background:rgb(255, 255, 0);
+            color: black;
+        }
+
+     
+            .back {
+                position: absolute;
+                top: 20px;
+                left: 20px;
+                z-index: 10;
+            }
+        
+            .back-arrow {
+                display: inline-flex;
+                align-items: center;
+                text-decoration: none;
+                color: #333;
+                font-size: 18px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: color 0.3s;
+            }
+        
+            .back-arrow:hover {
+                color: #007BFF;
+            }
+        
+            .arrow-icon {
+                display: inline-block;
+                width: 16px;
+                height: 16px;
+                margin-right: 8px;
+                border-left: 2px solid #333;
+                border-bottom: 2px solid #333;
+                transform: rotate(45deg);
+                transition: border-color 0.3s;
+            }
+        
+            .back-arrow:hover .arrow-icon {
+                border-color: #007BFF;
+            }
+        
+        
+    </style>
+</head>
+<body>
+    <div class="back">
+        <a href="/" class="back-arrow">
+            <span class="arrow-icon"></span>
+            Back
+        </a>
+        </div>
+    <div class="container">
+        <div class="left-panel">
+            <h2>Driver Sign In</h2>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" placeholder="Email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                
+                <button type="submit">Sign In</button>
+            </form>
+            <h5>CONTACT US: projecttaxiwala@gmail.com</h5>
+        </div>
+        <div class="right-panel">
+            <h2>Welcome to Login</h2>
+            <p>Don't have an account?</p>
+            <button type="button" onclick="location.href='/driver_register/'" id="signup">Sign Up</button>
+        </div>
+    </div>
+</body>
+</html>

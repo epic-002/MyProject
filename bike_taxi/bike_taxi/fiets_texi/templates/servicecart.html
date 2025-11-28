@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add to Cart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #e9e9e9;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            color: white;
+        }
+        .product-card {
+            display: flex;
+            align-items: flex-start; /* Align items to the start of the container */
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: left; /* Align text to the left */
+            width: 100%;
+            background-color: black;
+        }
+        .product-image {
+            max-width: 200px;
+            height: auto;
+            margin-right: 20px;
+        }
+        .product-details {
+            flex-grow: 1; /* Allow the details to grow and take remaining space */
+        }
+        .add-to-cart-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 400px;
+            width: 100%;
+        }
+        .quantity-input, input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .submit-button, .calculate-button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+        }
+        .submit-button:hover, .calculate-button:hover {
+            background-color: #0056b3;
+        }
+        .total-price {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        .error-message {
+            color: red;
+            font-size: 14px;
+        }
+        .back {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+        }
+        .back-arrow {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .back-arrow:hover {
+            color: #007BFF;
+        }
+        .arrow-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            border-left: 2px solid #333;
+            border-bottom: 2px solid #333;
+            transform: rotate(45deg);
+            transition: border-color 0.3s;
+        }
+        .back-arrow:hover .arrow-icon {
+            border-color: #007BFF;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="back">
+            <a href="/userhome/" class="back-arrow">
+                <span class="arrow-icon"></span>
+                Back
+            </a>
+        </div>
+        <div class="product-card">
+            <!-- Left side: Product Image -->
+            <img src="{{ prd.pic.url }}" alt="{{ prd.name }}" class="product-image">
+            <!-- Right side: Form and Details -->
+            <div class="product-details">
+                <h2>{{ prd.name }}</h2>
+                <p>Rent per km: 12Rs</p>
+                <form method="POST" class="add-to-cart-form">
+                    {% csrf_token %}
+                    <h1>Taxi Fare Calculator</h1>
+                    <label for="pickup">Pickup Location:</label>
+                    <input type="text" name="start" id="pickup" value="{{ kimboy.pick_up }}" readonly>
+                    <label for="destination">Destination:</label>
+                    <input type="text" name="end" id="destination" value="{{ kimboy.drop_off }}" readonly>
+                    <input type="hidden" id="quantity" name="quantity" value="1">
+                    <input type="hidden" id="total-hidden" name="total">
+                    <div class="total-price">
+                        <p id="total-display">Total: Rs0</p>
+                        <p id="date-error" class="error-message"></p>
+                    </div>
+                    <button type="button" class="calculate-button" onclick="calculateDistanceAndFare()">Calculate Fare</button>
+                    <button type="submit" class="submit-button">Payment</button>
+                    <div id="result"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+<script>
+  async function getCoordinates(location) {
+    const encodedLocation = encodeURIComponent(location);
+    const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodedLocation}&limit=1`;
+    
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+        
+        if (data.length === 0) {
+            throw new Error('Location not found');
+        }
+        
+        return {
+            lat: parseFloat(data[0].lat),
+            lon: parseFloat(data[0].lon)
+        };
+    } catch (error) {
+        throw new Error(`Error getting coordinates: ${error.message}`);
+    }
+}
+
+function calculateDistance(lat1, lon1, lat2, lon2) {
+    const R = 6371; // Earth's radius in kilometers
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    
+    const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+              Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+              Math.sin(dLon/2) * Math.sin(dLon/2);
+    
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    const distance = R * c;
+    
+    return distance;
+}
+
+function toRad(degrees) {
+    return degrees * (Math.PI/180);
+}
+
+async function calculateDistanceAndFare() {
+    const pickup = document.getElementById('pickup').value;
+    const destination = document.getElementById('destination').value;
+    const resultDiv = document.getElementById('result');
+    const totalDisplay = document.getElementById('total-display');
+    const totalHidden = document.getElementById('total-hidden');
+    
+    if (!pickup || !destination) {
+        alert('Please enter both pickup location and destination.');
+        return;
+    }
+    
+    try {
+        // Show loading state
+        resultDiv.innerText = 'Calculating...';
+        
+        // Get coordinates for both locations
+        const pickupCoords = await getCoordinates(pickup);
+        const destCoords = await getCoordinates(destination);
+        
+        // Calculate distance
+        const distance = calculateDistance(
+            pickupCoords.lat, 
+            pickupCoords.lon, 
+            destCoords.lat, 
+            destCoords.lon
+        );
+        
+        // Calculate fare
+        const farePerKm = 12;
+        const totalFare = distance * farePerKm;
+        
+        // Update display
+        resultDiv.innerText = `The distance from ${pickup} to ${destination} is ${distance.toFixed(2)} km. 
+                             The total fare is ₹${totalFare.toFixed(2)}.`;
+        
+        // Update total displays
+        totalDisplay.innerText = `Total: ₹${totalFare.toFixed(2)}`;
+        totalHidden.value = totalFare.toFixed(2); // Update total-hidden input with calculated fare
+        
+    } catch (error) {
+        resultDiv.innerText = error.message;
+    }
+}
+
+// Add event listener to the calculate button
+document.querySelector('button').addEventListener('click', function(e) {
+    e.preventDefault(); // Prevent form submission
+    calculateDistanceAndFare();
+});
+</script>
+</body>
+</html>

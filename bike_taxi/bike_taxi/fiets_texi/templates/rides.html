@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Transactions</title>
+    <!-- Add Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .back {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+        }
+    
+        .back-arrow {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+    
+        .back-arrow:hover {
+            color: #007BFF;
+        }
+    
+        .arrow-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            border-left: 2px solid #333;
+            border-bottom: 2px solid #333;
+            transform: rotate(45deg);
+            transition: border-color 0.3s;
+        }
+    
+        .back-arrow:hover .arrow-icon {
+            border-color: #007BFF;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 py-6 px-8">
+    <div class="back">
+        <a href="/admin_home" class="back-arrow">
+            <span class="arrow-icon"></span>
+            Back
+        </a>
+        </div>
+    <div class="max-w-6xl mx-auto bg-white p-8 shadow-lg rounded-lg">
+        <h2 class="text-3xl font-semibold text-gray-700 mb-6">All Transactions</h2>
+        
+        <div class="overflow-x-auto">
+            <table class="min-w-full table-auto border-collapse">
+                <thead class="bg-gray-200">
+                    <tr>
+                        <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">User</th>
+                        <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Driver ID</th>
+                        <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Driver </th>
+                        <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Amount</th>
+                        
+                        <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Order ID</th>
+                        <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Start Location</th>
+                        <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">End Location</th>
+                        <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in bike %}
+                        <tr class="border-t hover:bg-gray-50">
+                            <td class="py-3 px-4 text-sm text-gray-600">{{ item.user.email }}</td>
+                            <td class="py-3 px-4 text-sm text-gray-600">{{ item.products.id }}</td>
+                            <td class="py-3 px-4 text-sm text-gray-600">{{ item.products.name }}</td>
+                            <td class="py-3 px-4 text-sm text-gray-600">{{ item.amount }}</td>
+                            
+                            <td class="py-3 px-4 text-sm text-gray-600">{{ item.order_id }}</td>
+                            <td class="py-3 px-4 text-sm text-gray-600">{{ item.start }}</td>
+                            <td class="py-3 px-4 text-sm text-gray-600">{{ item.end }}</td>
+                            <td class="py-3 px-4 text-sm text-gray-600">{{ item.created_at }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="8" class="py-4 px-4 text-center text-gray-500">No transactions found.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

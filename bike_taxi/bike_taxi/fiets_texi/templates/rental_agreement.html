@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Agreement</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #signature_preview {
+            display: none;
+            width: 200px;
+            height: 100px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Rental Agreement</h1>
+        <p><strong>Comprehensive Agreements:</strong> The platform includes a detailed rental agreement that outlines the responsibilities of both parties. It specifies that the renter assumes all responsibilities for the car during the rental period.</p>
+        <p><strong>Digital Signatures:</strong> Both the car owner and the renter can digitally sign the agreement, ensuring a binding and clear understanding of the terms.</p>
+
+        <form method="POST" action="/rentalagreement/" enctype="multipart/form-data">
+            {% csrf_token %}
+            <p class="cart-text"><b>Car Name:</b>{{a}}</p>
+            <p class="cart-text"><b>Brand Name:</b>{{b}}</p>
+            <p class="cart-text"><b>Car Description:</b>{{c}}</p>
+            <p class="cart-text"><b>Fuel Type:</b>{{d}}</p>
+            <p class="cart-text"><b>Price:</b>{{e}}</p>
+            <p class="cart-text"><b>Mileage:</b>{{f}}</p>
+          
+
+            <input type="hidden" name="carname" value="{{a}}">
+            <input type="hidden" name="brandname" value="{{b}}">
+            <input type="hidden" name="cardescription" value="{{c}}">
+            <input type="hidden" name="fuel_type" value="{{d}}">
+            <input type="hidden" name="price" value="{{e}}">
+            <input type="hidden" name="mileage" value="{{f}}">
+            
+
+            <label for="renter_name">Renter Name:</label>
+            <input type="text" id="renter_name" name="renter_name" required>
+
+            <label for="renter_email">Renter Email:</label>
+            <input type="email" id="renter_email" name="renter_email" required>
+
+            <label for="rental_start_date">Rental Start Date:</label>
+            <input type="date" id="rental_start_date" name="rental_start_date" required>
+
+            <label for="rental_end_date">Rental End Date:</label>
+            <input type="date" id="rental_end_date" name="rental_end_date" required>
+
+            <label for="rental_agreement_text">Agreement Description:</label>
+            <textarea id="rental_agreement_text" name="rental_agreement_text" rows="4" cols="50" placeholder="Enter the agreement details here..." required></textarea>
+
+            <label for="renter_signature">Renter Signature:</label>
+            <input type="file" id="renter_signature" name="renter_signature" accept="image/*" required>
+            
+            <!-- Preview signature before submission -->
+            <p><strong>Preview Signature:</strong></p>
+            <img id="signature_preview" src="" alt="Signature Preview">
+
+            <button type="submit">Submit Agreement</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('renter_signature').addEventListener('change', function(event) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var imgElement = document.getElementById('signature_preview');
+                imgElement.src = e.target.result;
+                imgElement.style.display = 'block'; // Make sure the image is visible
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        });
+    </script>
+</body>
+</html>

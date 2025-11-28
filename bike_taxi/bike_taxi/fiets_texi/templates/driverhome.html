@@ -1,0 +1,318 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Autoroad - Free Bootstrap 4 Template by Colorlib</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    
+    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/open-iconic-bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+    
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/ionicons.min.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'css/jquery.timepicker.css' %}">
+
+    
+    <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+	<style>
+        /* Style for the profile button container */
+        .profile-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%; /* Makes the button circular */
+			
+			
+            border: none;
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-button img {
+            width: 120%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the circular area */
+			
+        }
+
+        /* Hover effect to make the button a little larger */
+        .profile-button:hover {
+            transform: scale(1.1);
+        }
+		.navbar-brand{
+			margin-left:10px
+		}
+		.container {
+			margin-inline:0px
+		}
+
+		.request-form .form-control {
+			color:#000000 !important
+		}
+		.nav-link{
+			text-align:right;
+		}
+    </style>
+  </head>
+  <body>
+	
+	  <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+	    <div class="container">
+			<button class="profile-button" onclick="window.location.href='/driver_profile/'">
+				<!-- Replace this with your actual image URL -->
+					<img src="{{ pic }}" alt="" width="">
+				</button>
+	      <a class="navbar-brand" href="index.html">Fiets<span>taxi</span></a>
+	      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+	        <span class="oi oi-menu"></span> Menu
+	      </button>
+
+	      <div class="collapse navbar-collapse" id="ftco-nav">
+			
+			{% if driver %}
+    		<a href="/status/{{ driver.id }}/" 
+       			class="block text-center w-full px-4 py-2 text-sm text-red-600 hover:text-red-700 font-medium hover:bg-red-50 rounded-md transition-colors duration-200">
+       		Change Status
+			   
+    </a>
+	{% endif %}
+	{% if driver.status == False %}
+	🟠
+{% else %}
+🟢
+{% endif %}
+			
+
+	        <ul class="navbar-nav ml-auto">
+			  <li class="nav-item active"><a href="/driver_home/" class="nav-link">Home</a></li>
+	          <li class="nav-item"><a href="/driver_about/" class="nav-link">About</a></li>
+	          <!-- <li class="nav-item"><a href="/driver_blog/" class="nav-link">Blog</a></li> -->
+	          <li class="nav-item"><a href="/driver_contact/" class="nav-link">Contact</a></li>
+			  <li class="nav-item"><a href="/driver_nots/" class="nav-link">Notification</a></li>
+			  <li class="nav-item"><a href="/driver_logout/" class="nav-link" onclick="return confirmLogout()">Logout</a></li>
+			  </ul>
+			
+	      </div>
+		  
+	    </div>
+	  </nav>
+    <!-- END nav -->
+    
+	<div class="hero-wrap" style="background-image: url('{% static "images/bike11.jpg" %}');" data-stellar-background-ratio="0.5">
+
+		<div class="overlay"></div>
+		<div class="container">
+		  <div class="row no-gutters slider-text justify-content-start align-items-center">
+			<div class="col-lg-6 col-md-6 ftco-animate d-flex align-items-end">
+				<div class="text">
+				  <h1 class="mb-4">Now <span>It's easy for you</span> <span>Become a Bike Taxi Driver with Us</span></h1>
+				  <p style="font-size: 18px;">Are you looking for an exciting, flexible way to earn income while being a part of the growing movement towards eco-friendly transportation? As a bike taxi driver, you’ll be an essential part of the urban mobility landscape, helping passengers reach their destinations quickly and efficiently</p>
+				  
+			  </div>
+			</div>	
+		</div>
+	</div>
+  
+  <br>
+  
+	  <section class="ftco-section services-section ftco-no-pt ftco-no-pb">
+		<div class="container">
+			<div class="row justify-content-center">
+			<div class="col-md-12 heading-section text-center ftco-animate mb-5">
+				<span class="subheading">Our Services</span>
+			  <h2 class="mb-2">Our Services</h2>
+			</div>
+		  </div>
+		  <div class="row d-flex">
+			<div class="col-md-3 d-flex align-self-stretch ftco-animate">
+			  <div class="media block-6 services">
+				<div class="media-body py-md-4">
+					<div class="d-flex mb-3 align-items-center">
+						<div class="icon"><span class="flaticon-customer-support"></span></div>
+					  <h3 class="heading mb-0 pl-3">24/7 Works</h3>
+				  </div>
+				  <p>Ensures round-the-clock availability, providing seamless service anytime, anywhere. ⏰🚲</p>
+				</div>
+			  </div>      
+			</div>
+			<div class="col-md-3 d-flex align-self-stretch ftco-animate">
+			  <div class="media block-6 services">
+				<div class="media-body py-md-4">
+					<div class="d-flex mb-3 align-items-center">
+						<div class="icon"><span class="flaticon-route"></span></div>
+					  <h3 class="heading mb-0 pl-3">Money making</h3>
+				  </div>
+				  <p>Offers opportunities to earn through bike rentals or taxi services, turning rides into income. 💰🚲</p>
+				</div>
+			  </div>      
+			</div>
+			
+			<div class="col-md-3 d-flex align-self-stretch ftco-animate">
+			  <div class="media block-6 services">
+				<div class="media-body py-md-4">
+					<div class="d-flex mb-3 align-items-center">
+						<div class="icon"><span class="flaticon-rent"></span></div>
+					  <h3 class="heading mb-0 pl-3">part-time opertunities</h3>
+				  </div>
+				  <p>Provide flexible earning options, allowing individuals to work on their own schedule as bike riders or service providers. ⏳💼</p>
+				</div>
+			  </div>      
+			</div>
+		  </div>
+		</div>
+	  </section>
+  
+	  <br>
+		  
+  
+	  <section class="ftco-section services-section img" style="background-image: url({% static 'images/image_2.jpg' %});">
+		  <div class="overlay"></div>
+		  <div class="container">
+			  <div class="row justify-content-center mb-5">
+			<div class="col-md-7 text-center heading-section heading-section-white ftco-animate">
+				<span class="subheading">Work flow</span>
+			  <h2 class="mb-3">How it works</h2>
+			</div>
+		  </div>
+			  <div class="row">
+				  <div class="col-md-3 d-flex align-self-stretch ftco-animate">
+			  <div class="media block-6 services services-2">
+				<div class="media-body py-md-4 text-center">
+					<div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-route"></span></div>
+				  <h3>Pick Destination</h3>
+				  <p>Allows drivers to select the destination for each ride, ensuring they are heading in the right direction while providing flexibility in route planning. 🚲📍</p>
+				</div>
+			  </div>      
+			</div>
+			
+			<div class="col-md-3 d-flex align-self-stretch ftco-animate">
+			  <div class="media block-6 services services-2">
+				<div class="media-body py-md-4 text-center">
+					<div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-rent"></span></div>
+				  <h3>Change status</h3>
+				  <p>change the availability status when you want a ride</p>
+				</div>
+			  </div>      
+			</div>
+			<div class="col-md-3 d-flex align-self-stretch ftco-animate">
+			  <div class="media block-6 services services-2">
+				<div class="media-body py-md-4 text-center">
+					<div class="icon d-flex align-items-center justify-content-center"><span class="flaticon-review"></span></div>
+				  <h3>Droop-off</h3>
+				  <p>drop the customer where they want on time and get the money</p>
+				</div>
+			  </div>      
+			</div>
+			  </div>
+		  </div>
+	  </section>
+  
+  
+  
+		  
+  
+	  
+  
+	  <footer class="ftco-footer ftco-bg-dark ftco-section">
+		<div class="container">
+		  <div class="row mb-5">
+			<div class="col-md">
+			  <div class="ftco-footer-widget mb-4">
+				<h2 class="ftco-heading-2">About Fiets</h2>
+				<p>Welcome to FIETS-Taxi, your trusted partner for safe, affordable, and convenient transportation. We are committed to redefining urban travel by providing a fast and eco-friendly way to navigate through city traffic.</p>
+				<ul class="ftco-footer-social list-unstyled float-md-left float-lft mt-5">
+				  <li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
+				  <li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
+				  <li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
+				</ul>
+			  </div>
+			</div>
+			<div class="col-md">
+			  <div class="ftco-footer-widget mb-4 ml-md-5">
+				<h2 class="ftco-heading-2">Information</h2>
+				<ul class="list-unstyled">
+				  <li><a href="#" class="py-2 d-block">About</a></li>
+				  <li><a href="#" class="py-2 d-block">Services</a></li>
+				  <li><a href="#" class="py-2 d-block">Term and Conditions</a></li>
+				  <li><a href="#" class="py-2 d-block">Best Price Guarantee</a></li>
+				  <li><a href="#" class="py-2 d-block">Privacy &amp; Cookies Policy</a></li>
+				</ul>
+			  </div>
+			</div>
+			<div class="col-md">
+			   <div class="ftco-footer-widget mb-4">
+				<h2 class="ftco-heading-2">Customer Support</h2>
+				<ul class="list-unstyled">
+				  <li><a href="#" class="py-2 d-block">FAQ</a></li>
+				  <li><a href="#" class="py-2 d-block">Payment Option</a></li>
+				  <li><a href="#" class="py-2 d-block">Booking Tips</a></li>
+				  <li><a href="#" class="py-2 d-block">How it works</a></li>
+				  <li><a href="#" class="py-2 d-block">Contact Us</a></li>
+				</ul>
+			  </div>
+			</div>
+			<div class="col-md">
+			  <div class="ftco-footer-widget mb-4">
+				  <h2 class="ftco-heading-2">Have a Questions?</h2>
+				  <div class="block-23 mb-3">
+					<ul>
+					  <li><span class="icon icon-map-marker"></span><span class="text">Kerala,Palakad,Thrithala 679534,India</span></li>
+					  <li><a href="#"><span class="icon icon-phone"></span><span class="text">+91 854 7733 602</span></a></li>
+					  <li><a href="#"><span class="icon icon-envelope"></span><span class="text">projecttaxiwala@gmail.com</span></a></li>
+					</ul>
+				  </div>
+			  </div>
+			</div>
+		  </div>
+		  <div class="row">
+		   
+		  </div>
+		</div>
+	  </footer>
+	  
+	
+  
+	<!-- loader -->
+	<div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+  
+	<script src="{% static 'js/jquery.min.js' %}"></script>
+	<script src="{% static 'js/jquery-migrate-3.0.1.min.js' %}"></script>
+	<script src="{% static 'js/popper.min.js' %}"></script>
+	<script src="{% static 'js/bootstrap.min.js' %}"></script>
+	<script src="{% static 'js/jquery.easing.1.3.js' %}"></script>
+	<script src="{% static 'js/jquery.waypoints.min.js' %}"></script>
+	<script src="{% static 'js/jquery.stellar.min.js' %}"></script>
+	<script src="{% static 'js/owl.carousel.min.js' %}"></script>
+	<script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
+	<script src="{% static 'js/aos.js' %}"></script>
+	<script src="{% static 'js/jquery.animateNumber.min.js' %}"></script>
+	
+	<script src="{% static 'js/jquery.timepicker.min.js' %}"></script>
+	<script src="{% static 'js/scrollax.min.js' %}"></script>
+	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+	<script src="{% static 'js/google-map.js' %}"></script>
+	<script src="{% static 'js/main.js' %}"></script>
+	<script>
+		function confirmLogout() {
+			return confirm("Are you sure you want to logout?");
+		}
+	</script>
+	  
+	</body>
+  </html>

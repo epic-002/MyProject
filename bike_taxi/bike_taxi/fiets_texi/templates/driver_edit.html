@@ -1,0 +1,308 @@
+<!-- {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+
+    <style>
+        h1{
+            color: rgb(248, 229, 14);
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url("{% static 'images/bike1.jfif' %} "); /* Update this path */
+            background-size: cover; /* Ensure the image covers the entire background */
+            background-position: center; /* Center the image */
+            height: 100vh; /* Full height */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        form {
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white background */
+            border-radius: 10px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Registration Form</h1>
+<form action="" method="POST" onsubmit="return validateForm()" enctype="multipart/form-data"> 
+    {% csrf_token %}
+    <label for="pic">Profile Picture:</label>
+    <input type="file" id="pic" name="pic" value="{{ driver_edit.pic }}">
+
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" value="{{ driver_edit.name }}">
+
+    <label for="age">Age:</label>
+    <input type="number" id="age" name="age" value="{{ driver_edit.age }}">
+
+    <label for="gender">Gender:</label>
+    <select id="gender" name="gender">
+        {% comment %} <option value="" disabled {% if not driver_edit.gender %}selected{% endif %}>Select your gender</option> {% endcomment %}
+        <option value="male" {% if driver_edit.gender == 'male' %}selected{% endif %}>Male</option>
+        <option value="female" {% if driver_edit.gender == 'female' %}selected{% endif %}>Female</option>
+    </select>
+
+    <label for="phone">Phone Number:</label>
+    <input type="tel" id="phone" name="phone" value="{{ driver_edit.phone }}" pattern="[0-9]{10}">
+
+    <label for="address">Address:</label>
+    <input type="text" id="address" name="address" value="{{ driver_edit.address }}">
+
+    <label for="licence_no">License Number:</label>
+    <input type="text" id="licence_no" name="licence_no" value="{{ driver_edit.licence_no }}">
+
+    <label for="location">Location</label>
+    <input type="text" id="location" name="location" value="{{ driver_edit.location }}">
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" value="{{ driver_edit.email }}">
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" value="{{ driver_edit.password }}" minlength="6">
+
+    <label for="confirm-password">Confirm Password:</label>
+    <input type="password" id="password_c" name="password_c" value="{{ driver_edit.c_paasword }}">
+    
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+function validateForm() {
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('password_c').value;
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return false;
+    }
+    return true;
+} 
+</script>
+
+</body>
+</html> -->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User eEdit Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            /* background: url("{% static 'images/edit_user.jpg' %}") no-repeat center center fixed;
+            background-size: cover; */
+            background: linear-gradient(to right,#fca833, #ff9501);
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding-top: 20px;
+        }
+        .header, .footer {
+            background-color: white;
+            width: 100%;
+            text-align: center;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .form-container {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin: 20px 0; /* Adds spacing */
+        }
+        .header-img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 0;
+        }
+        .footer {
+            margin-top: auto;
+            position: relative;
+            bottom: 0;
+            font-size: 14px;
+        }
+
+
+        .back {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+        }
+    
+        .back-arrow {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color:rgb(255, 255, 255);
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+    
+        .back-arrow:hover {
+            color: #b8b8b8;
+        }
+    
+        .arrow-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            border-left: 2px solid #333;
+            border-bottom: 2px solid #333;
+            transform: rotate(45deg);
+            transition: border-color 0.3s;
+        }
+    
+        .back-arrow:hover .arrow-icon {
+            border-color: #b8b8b8;
+        }
+        
+
+        .btn{
+            background-color: rgb(66, 142, 255);
+        }
+        .btn:hover{
+            background-color: rgb(2, 103, 255);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header><div class="back">
+        <a href="/driver_profile/" class="back-arrow">
+            <span class="arrow-icon"></span>
+            Back
+        </a>
+        </div></header>
+
+
+    <!-- Registration Form -->
+    <div class="form-container shadow-lg">
+        <img src="{% static 'images/bg-head-02.jpg' %}" alt="Header Image" class="header-img">
+
+        <!-- <h3 class="mt-3">Registration Info</h3> -->
+         <h1>Edit Profile</h1>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-3 text-start">
+                <label class="form-label" for="name">Name</label>
+                <input type="text" class="form-control" name="name" value="{{ driver_edit.name }}">
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3 text-start">
+                    <label class="form-label" for="age">Age</label>
+                    <input type="number" class="form-control" name="age" value="{{ driver_edit.age }}">
+                </div>
+                <div class="col-md-6 mb-3 text-start">
+                    <label for="gender" class="form-label">Gender:</label>
+                    <select id="gender" name="gender" class="form-control" >
+                        <option value="" disabled {% if not edit.gender %}selected{% endif %}>Select your gender</option>
+                        <option value="male" {% if edit.gender == 'male' %}selected{% endif %}>Male</option>
+                        <option value="female" {% if edit.gender == 'female' %}selected{% endif %}>Female</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mb-3 text-start" >
+                <label class="form-label" for="email">Email</label>
+                <input type="email" class="form-control" name="email" value="{{ driver_edit.email }}"  pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" 
+                title="Enter a valid email (e.g., user@example.com)" >
+            </div>
+            <div class="mb-3 text-start">
+                <label class="form-label" for="address">Address</label>
+                <input type="text" class="form-control" name="address" value="{{ driver_edit.address }}">
+            </div>
+            <div class="mb-3 text-start">
+                <label class="form-label" for="phone">Phone</label>
+                <input type="text" class="form-control" name="phone" value="{{ driver_edit.phone }}" pattern="[0-9]{10}">
+            </div>
+            <div class="mb-3 text-start">
+                <label class="form-label" for="licence_no">License Number:</label>
+                <input type="text" class="form-control" name="licence_no" value="{{ driver_edit.licence_no }}">
+            </div>
+            <div class="mb-3 text-start">
+                <label class="form-label" for="location">Location</label>
+                <input type="text" class="form-control" name="location" value="{{ driver_edit.location }}">
+            </div>
+            <div class="mb-3 text-start">
+                <label class="form-label" for="password">Password</label>
+                <input type="password" class="form-control" id="password" name="password" value="{{ driver_edit.password }}" minlength="8">
+            </div>
+            <div class="mb-3 text-start">
+                <label class="form-label" for="c_password">Confirm Password</label>
+                <input type="password" class="form-control" id="password_c" name="password_c">
+            </div>
+            <div class="mb-3 text-start">
+                <label class="form-label">Profile Picture</label>
+                <input type="file" name="pic" class="form-control" value="{{ edit.pic }}">
+            </div>
+            <button type="submit" class="btn w-100">Submit</button>
+        </form>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <p>&copy; 2025 Our Company FIETS-Taxi.</p>
+    </footer>
+
+    <script>
+        function validateForm() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('password_c').value;
+            
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return false;
+            }
+            return true;
+        }
+    </script>
+
+</body>
+</html>
+

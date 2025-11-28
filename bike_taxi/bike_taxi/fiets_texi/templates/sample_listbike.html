@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bike Listings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .bike-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .bike-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: center;
+        }
+        .bike-card img {
+            width: 160px;
+            height: auto;
+            border-radius: 5px;
+        }
+        .bike-card h3 {
+            font-size: 1.5em;
+            color: #333;
+        }
+        .bike-card p {
+            color: #777;
+            font-size: 1em;
+            margin: 5px 0;
+        }
+        .price {
+            font-size: 1.2em;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bike Listings</h1>
+
+    <div class="bike-list">
+        {% for bike_item in bike %}
+        <div class="bike-card">
+            <img src="{{ bike_item.bike_pic.url }}" alt="{{ bike_item.bike_model }}" height="">
+            <h3>{{ bike_item.bike_model }} - {{ bike_item.bike_brand }}</h3>
+            <p><strong>Year:</strong> {{ bike_item.bike_year }}</p>
+            <p><strong>Contact Person:</strong> {{ bike_item.contact_person }}</p>
+            <p><strong>Features:</strong> {{ bike_item.features }}</p>
+            <p class="price">Rent Per Day: ${{ bike_item.rentperday }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

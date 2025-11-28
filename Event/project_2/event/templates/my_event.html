@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}MY EVENT{% endblock %}
+{% block content %}
+<h1 class="page_2-h">My Event</h1>
+    
+<table class="page_2-table">
+    <thead class="page_2-thead">
+        <tr class="page_2-tr">
+            <th class="page_2-th">Event Name</th>
+            <th class="page_2-th">Event Date</th>
+            <th class="page_2-th">Event Time</th>
+            <th class="page_2-th">Event Location</th>
+            <th class="page_2-th">Action</th>
+        </tr>
+    </thead>
+    <tbody class="page_2-tbody">
+        {% for e in events %}
+            <tr class="page_2-tr">
+                <td class="page_2-td">{{ e.event_name }}</td>
+                <td class="page_2-td">{{ e.event_date }}</td>
+                <td class="page_2-td">{{ e.event_time }}</td>
+                <td class="page_2-td">{{ e.event_location }}</td>
+                <td class="page_2-td">
+                    <a href="{% url 'event_delete' e.id %}" class="delete-btn page-2-button" onclick="return confirm('Are you sure you want to delete this event?');">Delete</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<br>
+<a href="{% url 'add_event' %}" class="page_2-a1 btn btn-primary">Create a New Event</a>
+
+{% endblock %}
